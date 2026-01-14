@@ -64,9 +64,30 @@ export async function registerRoutes(
   // Seed data
   const existingTasks = await storage.getTasks();
   if (existingTasks.length === 0) {
-    await storage.createTask({ title: "Buy groceries", completed: false });
-    await storage.createTask({ title: "Walk the dog", completed: true });
-    await storage.createTask({ title: "Learn React", completed: false });
+    const today = new Date();
+    const tomorrow = new Date(today);
+    tomorrow.setDate(tomorrow.getDate() + 1);
+
+    await storage.createTask({ 
+      title: "Complete Project Proposal", 
+      completed: false,
+      priority: "high",
+      category: "Work",
+      dueDate: tomorrow
+    });
+    await storage.createTask({ 
+      title: "Morning Jog", 
+      completed: true,
+      priority: "medium",
+      category: "Personal",
+      dueDate: today
+    });
+    await storage.createTask({ 
+      title: "Grocery Shopping", 
+      completed: false,
+      priority: "low",
+      category: "Personal"
+    });
   }
 
   return httpServer;
