@@ -53,6 +53,9 @@ export const api = {
   },
 };
 
+export type CreateTaskRequest = z.infer<typeof api.tasks.create.input>;
+export type UpdateTaskRequest = z.infer<typeof api.tasks.update.input>;
+
 export function buildUrl(path: string, params?: Record<string, string | number>): string {
   let url = path;
   if (params) {
